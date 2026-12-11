@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="640" fill="#F4F6FB"/>
+  <text x="480" y="38" text-anchor="middle" font-size="24" font-weight="800" fill="#1F3864">TaxiIA — Diagrama de casos de uso</text>
+
+  <!-- system boundary -->
+  <rect x="270" y="70" width="420" height="540" rx="14" fill="#fff" stroke="#1C7293" stroke-width="2"/>
+  <text x="480" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#1C7293">Sistema TaxiIA</text>
+
+  <!-- actors -->
+  <g fill="#1F3864" font-size="13" font-weight="700" text-anchor="middle">
+    <!-- Pasajero -->
+    <circle cx="80" cy="150" r="14" fill="none" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="80" y1="164" x2="80" y2="200" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="58" y1="178" x2="102" y2="178" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="80" y1="200" x2="64" y2="224" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="80" y1="200" x2="96" y2="224" stroke="#1F3864" stroke-width="2.5"/>
+    <text x="80" y="246">Pasajero</text>
+    <!-- Conductor -->
+    <circle cx="80" cy="420" r="14" fill="none" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="80" y1="434" x2="80" y2="470" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="58" y1="448" x2="102" y2="448" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="80" y1="470" x2="64" y2="494" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="80" y1="470" x2="96" y2="494" stroke="#1F3864" stroke-width="2.5"/>
+    <text x="80" y="516">Conductor</text>
+    <!-- Admin -->
+    <circle cx="880" cy="200" r="14" fill="none" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="880" y1="214" x2="880" y2="250" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="858" y1="228" x2="902" y2="228" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="880" y1="250" x2="864" y2="274" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="880" y1="250" x2="896" y2="274" stroke="#1F3864" stroke-width="2.5"/>
+    <text x="880" y="296">Administrador</text>
+    <!-- Anunciante -->
+    <circle cx="880" cy="430" r="14" fill="none" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="880" y1="444" x2="880" y2="480" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="858" y1="458" x2="902" y2="458" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="880" y1="480" x2="864" y2="504" stroke="#1F3864" stroke-width="2.5"/>
+    <line x1="880" y1="480" x2="896" y2="504" stroke="#1F3864" stroke-width="2.5"/>
+    <text x="880" y="526">Anunciante</text>
+  </g>
+
+  <!-- use cases (ellipses) -->
+  <g font-size="12.5" fill="#1A2233" text-anchor="middle">
+    <ellipse cx="480" cy="130" rx="92" ry="26" fill="#FFF7DD" stroke="#F2B705" stroke-width="2"/><text x="480" y="134">Registrarse / Login</text>
+    <ellipse cx="480" cy="195" rx="92" ry="26" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.5"/><text x="480" y="199">Solicitar viaje</text>
+    <ellipse cx="480" cy="258" rx="92" ry="26" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.5"/><text x="480" y="262">Emparejar (IA)</text>
+    <ellipse cx="480" cy="321" rx="92" ry="26" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.5"/><text x="480" y="325">Seguir viaje</text>
+    <ellipse cx="480" cy="384" rx="92" ry="26" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.5"/><text x="480" y="388">Registrar pago</text>
+    <ellipse cx="480" cy="447" rx="92" ry="26" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.5"/><text x="480" y="451">Calificar viaje</text>
+    <ellipse cx="480" cy="510" rx="92" ry="26" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.5"/><text x="480" y="514">Mostrar publicidad</text>
+    <ellipse cx="480" cy="573" rx="100" ry="26" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.5"/><text x="480" y="577">Ver metricas / reportes</text>
+  </g>
+
+  <!-- associations -->
+  <g stroke="#9AA6BC" stroke-width="1.6">
+    <!-- Pasajero -->
+    <line x1="98" y1="190" x2="388" y2="135"/>
+    <line x1="98" y1="195" x2="388" y2="195"/>
+    <line x1="98" y1="200" x2="388" y2="316"/>
+    <line x1="98" y1="205" x2="388" y2="447"/>
+    <!-- Conductor -->
+    <line x1="98" y1="455" x2="388" y2="258"/>
+    <line x1="98" y1="458" x2="388" y2="384"/>
+    <line x1="98" y1="460" x2="388" y2="510"/>
+    <!-- Admin -->
+    <line x1="862" y1="235" x2="572" y2="573"/>
+    <line x1="862" y1="233" x2="572" y2="258"/>
+    <!-- Anunciante -->
+    <line x1="862" y1="455" x2="572" y2="510"/>
+  </g>
+  <text x="480" y="624" text-anchor="middle" font-size="11" fill="#6A7488">Casos con IA: Emparejar · Mostrar publicidad (segmentada) · Ver metricas (prediccion / fraude)</text>
+</svg>

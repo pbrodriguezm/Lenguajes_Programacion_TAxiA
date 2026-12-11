@@ -1,0 +1,54 @@
+# ============================================================================
+#  TaxiIA — Orquestacion de servicios
+#  Levanta la interfaz (Nginx) y la base de datos MySQL 8 con el esquema taxiia.
+#
+#  Uso:
+#     docker compose up -d                 # SOLO la interfaz (http://localhost:8080)
+#     docker compose --profile db up -d    # interfaz + base de datos MySQL
+#     docker compose logs -f web
+#     docker compose down                  # detiene (conserva el volumen de datos)
+#     docker compose down -v               # detiene y borra los datos
+#
+#  Web:   http://localhost:8080
+#  MySQL: localhost:3306  (base: taxiia / user: taxiia / pass: taxiia)
+# ============================================================================
+name: taxiia
+
+services:
+
+  # --- Interfaz web (demo de interfaces) -----------------------------------
+  #  Corre sola, sin base de datos.
+  web:
+    build: .
+    image: taxiia-web:1.0
+    container_name: taxiia_web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # --- Base de datos MySQL 8 (opcional: perfil "db") -----------------------
+  db:
+    profiles: ["db"]
+    image: mysql:8.0
+    container_name: taxiia_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: taxiia
+      MYSQL_USER: taxiia
+      MYSQL_PASSWORD: taxiia
+    ports:
+      - "3306:3306"
+    volumes:
+      - taxiia_data:/var/lib/mysql
+      # El esquema se carga automaticamente en el primer arranque:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  taxiia_data:

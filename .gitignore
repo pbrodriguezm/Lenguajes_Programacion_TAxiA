@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Java — compilados
+Code/out/
+out/
+*.class
+
+# Logs y temporales
+*.log
+*.tmp

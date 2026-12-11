@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TaxiIA — Demo de interfaces</title>
+<style>
+  :root{
+    --navy:#1F3864; --navyd:#12223B; --amber:#F2B705; --teal:#1C7293;
+    --ink:#1A2233; --mut:#6A7488; --line:#E4E8F0; --bg:#F4F6FB; --ok:#1E9E5A; --bad:#D9534F;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Calibri,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .hidden{display:none !important}
+
+  /* ---------- Topbar ---------- */
+  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:22px;
+    padding:0 22px;height:60px;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:var(--amber);color:var(--navyd);
+    display:grid;place-items:center;font-size:17px}
+  nav{display:flex;gap:4px;margin-left:12px}
+  nav button{background:transparent;color:#cdd6ea;padding:9px 15px;border-radius:9px;font-size:14px;font-weight:600}
+  nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+  nav button.active{background:var(--amber);color:var(--navyd)}
+  .who{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:#cdd6ea}
+  .who .av{width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-weight:700;color:#fff}
+
+  main{max-width:1180px;margin:22px auto;padding:0 20px}
+
+  /* ---------- Login ---------- */
+  .login-wrap{min-height:calc(100vh - 60px);display:grid;place-items:center;
+    background:radial-gradient(1200px 500px at 70% -10%,#2a4a82 0,var(--navy) 45%,var(--navyd) 100%)}
+  .login-card{background:#fff;width:380px;border-radius:18px;padding:34px 30px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .login-card h1{font-size:26px;color:var(--navy);display:flex;align-items:center;gap:10px}
+  .login-card h1 .dot{width:34px;height:34px;border-radius:10px;background:var(--amber);color:var(--navyd);display:grid;place-items:center}
+  .login-card p.sub{color:var(--mut);font-size:13px;margin:6px 0 22px}
+  label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin:14px 0 6px}
+  input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:14px}
+  input:focus,select:focus{outline:none;border-color:var(--teal)}
+  .btn{background:var(--amber);color:var(--navyd);font-weight:800;padding:12px;border-radius:10px;width:100%;
+    font-size:15px;margin-top:20px;transition:.15s}
+  .btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+  .btn.sec{background:var(--navy);color:#fff}
+  .btn.ghost{background:#EEF1F8;color:var(--navy)}
+  .seg{display:flex;gap:8px;margin-top:6px}
+  .seg button{flex:1;padding:9px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:700;color:var(--mut);font-size:13px}
+  .seg button.on{border-color:var(--amber);background:#FFF7DD;color:var(--navyd)}
+  .demo-note{margin-top:16px;font-size:11px;color:var(--mut);text-align:center}
+
+  /* ---------- Generic cards ---------- */
+  .page-title{font-size:22px;color:var(--navy);font-weight:800;margin-bottom:3px}
+  .page-sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(20,34,59,.05)}
+  .grid{display:grid;gap:16px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+  .badge.g{background:#E4F6EC;color:var(--ok)} .badge.a{background:#FFF3CE;color:#9a7400} .badge.t{background:#E2F0F5;color:var(--teal)}
+  .sec-h{font-size:13px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.4px;margin-bottom:12px}
+
+  /* ---------- Map ---------- */
+  .map{position:relative;height:340px;border-radius:14px;overflow:hidden;background:#dce6f2;border:1px solid var(--line)}
+  .map svg{width:100%;height:100%;display:block}
+  .pin{position:absolute;transform:translate(-50%,-100%);font-size:12px;font-weight:800;color:#fff;
+    background:var(--navy);padding:4px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .pin.a{background:var(--amber);color:var(--navyd)}
+  .car{position:absolute;transform:translate(-50%,-50%);font-size:26px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));transition:left 3s linear,top 3s linear}
+  #routeDone{transition:stroke-dashoffset 3s linear}
+  /* Puntos de interes (estilo mapa) */
+  .poi{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3;transition:.25s}
+  .poi .mk{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#fff;border:2px solid #1C7293;display:grid;place-items:center;box-shadow:0 3px 7px rgba(0,0,0,.28)}
+  .poi .mk span{transform:rotate(45deg);font-size:15px;line-height:1}
+  .poi .lbl{font-size:10px;font-weight:800;background:#fff;color:#1F3864;padding:1px 7px;border-radius:7px;box-shadow:0 1px 3px rgba(0,0,0,.2);white-space:nowrap}
+  .poi.active{transform:translate(-50%,-100%) scale(1.18)}
+  .poi.active .mk{border-color:#F2B705;background:#FFF7DD}
+  .poi.active .lbl{background:#F2B705;color:#12223B}
+
+  /* ---------- Passenger ---------- */
+  .two{grid-template-columns:1.3fr 1fr}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .field-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;margin-bottom:10px}
+  .field-row .ic{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+  .field-row .ic.dest{background:var(--amber)}
+  .field-row input{border:none;padding:0;font-size:14px}
+  .ride-opt{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer}
+  .ride-opt.on{border-color:var(--amber);background:#FFF9E6}
+  .ride-opt .em{font-size:26px}
+  .ride-opt .nm{font-weight:800}
+  .ride-opt .pr{margin-left:auto;font-weight:800;color:var(--navy)}
+  .searching{text-align:center;padding:26px 0}
+  .spinner{width:46px;height:46px;border:5px solid #e6ebf4;border-top-color:var(--amber);border-radius:50%;margin:0 auto 14px;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .driver-card{display:flex;align-items:center;gap:14px}
+  .driver-card .ph{width:60px;height:60px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff;font-size:24px;font-weight:800}
+  .plate{font-family:'Courier New',monospace;font-weight:800;background:var(--navyd);color:#fff;padding:3px 9px;border-radius:6px;letter-spacing:1px;display:inline-block}
+
+  /* ---------- Driver ---------- */
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi .v{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1}
+  .kpi .l{font-size:12px;color:var(--mut);font-weight:600;margin-top:4px}
+  .kpi .v.amber{color:#b9870a}
+  .ad{position:relative;border-radius:14px;overflow:hidden;color:#fff;padding:22px;min-height:120px;
+    background:linear-gradient(120deg,var(--teal),var(--navy));display:flex;flex-direction:column;justify-content:center}
+  .ad .tag{position:absolute;top:10px;right:12px;font-size:10px;background:rgba(255,255,255,.2);padding:3px 8px;border-radius:999px;font-weight:700}
+  .ad h3{font-size:20px} .ad p{font-size:13px;opacity:.9;margin-top:4px}
+  .toggle{position:relative;width:52px;height:28px;border-radius:999px;background:#cfd6e4;transition:.2s}
+  .toggle.on{background:var(--ok)}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+  .toggle.on::after{left:27px}
+
+  /* ---------- Admin / IA ---------- */
+  .chart{display:flex;align-items:flex-end;gap:8px;height:180px;padding-top:10px}
+  .bar{flex:1;background:linear-gradient(var(--teal),#2a89ad);border-radius:6px 6px 0 0;position:relative;min-height:4px;transition:height .4s}
+  .bar span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut)}
+  .bar b{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--navy);font-weight:800}
+  .bar.peak{background:linear-gradient(var(--amber),#d99e06)}
+  .mods{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.mods{grid-template-columns:1fr}}
+  .mod{display:flex;gap:14px;align-items:flex-start}
+  .mod .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex-shrink:0;
+    background:#FFF3CE;color:#9a7400}
+  .mod h4{font-size:15px;color:var(--navy)}
+  .mod p{font-size:12px;color:var(--mut);margin:3px 0 8px}
+  .mod .stat{font-size:12px;font-weight:800;color:var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--mut)}
+  td .plate{font-size:12px}
+  .foot{max-width:1180px;margin:10px auto 40px;padding:0 20px;color:var(--mut);font-size:11px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="login" class="login-wrap">
+  <div class="login-card">
+    <h1><span class="dot">🚕</span> TaxiIA</h1>
+    <p class="sub">Transporte sin comisión al conductor · financiado por publicidad e IA</p>
+
+    <div class="seg">
+      <button class="on" id="rolePas" onclick="setRole('pas')">Soy pasajero</button>
+      <button id="roleCon" onclick="setRole('con')">Soy conductor</button>
+    </div>
+
+    <label>Correo</label>
+    <input id="email" value="patrick@taxiia.pe" />
+    <label>Contraseña</label>
+    <input type="password" value="••••••••" />
+
+    <button class="btn" onclick="login()">Ingresar</button>
+    <p class="demo-note">Interfaz · Patrick Rodríguez</p>
+  </div>
+</section>
+
+<!-- ===================== APP SHELL ===================== -->
+<div id="app" class="hidden">
+  <header>
+    <div class="logo"><span class="dot">🚕</span> TaxiIA</div>
+    <nav>
+      <button class="active" data-v="pas" onclick="show('pas')">Pasajero</button>
+      <button data-v="con" onclick="show('con')">Conductor<span id="conDot" class="hidden" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#F2B705;margin-left:6px;vertical-align:middle"></span></button>
+      <button data-v="track" onclick="show('track')">Seguimiento</button>
+      <button data-v="admin" onclick="show('admin')">Admin / IA</button>
+    </nav>
+    <div class="who">
+      <span id="whoName">Patrick R.</span>
+      <div class="av" id="whoAv">PR</div>
+    </div>
+  </header>
+
+  <!-- ---------- PASAJERO ---------- -->
+  <main id="v-pas">
+    <div class="page-title">Solicitar un viaje</div>
+    <div class="page-sub">Ingresa tu destino y la IA de emparejamiento te asigna el mejor conductor cercano.</div>
+    <div class="grid two">
+      <div class="card">
+        <div class="map">
+          <svg viewBox="0 0 600 340" preserveAspectRatio="none">
+            <rect width="600" height="340" fill="#dce6f2"/>
+            <g stroke="#c2cfe0" stroke-width="10">
+              <line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="180" x2="600" y2="180"/>
+              <line x1="0" y1="280" x2="600" y2="280"/><line x1="120" y1="0" x2="120" y2="340"/>
+              <line x1="300" y1="0" x2="300" y2="340"/><line x1="470" y1="0" x2="470" y2="340"/>
+            </g>
+            <path d="M120 280 L120 180 L300 180 L300 80 L470 80" fill="none" stroke="#1F3864" stroke-width="6" stroke-dasharray="10 8"/>
+            <circle cx="40" cy="80" r="16" fill="#1C7293" opacity=".18"/>
+            <circle cx="520" cy="250" r="20" fill="#1C7293" opacity=".18"/>
+          </svg>
+          <div class="pin" style="left:20%;top:82%">Tú</div>
+          <div class="pin a" style="left:78%;top:24%">Destino</div>
+          <div class="car" style="left:55%;top:52%">🚕</div>
+        </div>
+      </div>
+      <div>
+        <div class="card" id="pasForm">
+          <div class="field-row"><span class="ic"></span><input value="Av. Universitaria 1801, Lima" /></div>
+          <div class="field-row"><span class="ic dest"></span><input value="Jockey Plaza, Surco" /></div>
+          <div class="sec-h" style="margin-top:14px">Tipo de servicio</div>
+          <div class="ride-opt on"><span class="em">🚕</span><div><div class="nm">TaxiIA Clásico</div><div style="font-size:12px;color:var(--mut)">4 asientos · 5 min</div></div><span class="pr">S/ 14.50</span></div>
+          <div class="ride-opt"><span class="em">🚐</span><div><div class="nm">TaxiIA XL</div><div style="font-size:12px;color:var(--mut)">6 asientos · 8 min</div></div><span class="pr">S/ 22.00</span></div>
+          <button class="btn" onclick="searchRide()">Buscar conductor</button>
+        </div>
+
+        <div class="card hidden" id="pasSearch">
+          <div class="searching"><div class="spinner"></div>
+            <div style="font-weight:800;color:var(--navy);font-size:22px">Buscando viaje con IA…</div>
+            <div style="font-size:13px;color:var(--mut);margin-top:6px">Modulo de emparejamiento analizando <b id="scanN">7</b> conductores cercanos</div>
+          </div>
+          <div class="sec-h" style="margin-top:6px">Mientras tanto…</div>
+          <div class="ad" style="min-height:96px">
+            <span class="tag">PUBLICIDAD · IA segmentada</span>
+            <h3 id="adSearchT">☕ Cafe Altomayo</h3>
+            <p id="adSearchP">2x1 en bebidas calientes cerca de tu ruta · Surco</p>
+          </div>
+        </div>
+
+        <div class="card hidden" id="pasFound">
+          <span class="badge g">● Conductor asignado</span>
+          <div class="driver-card" style="margin:14px 0">
+            <div class="ph">CM</div>
+            <div>
+              <div style="font-weight:800;font-size:16px">Carlos Mendoza · ⭐ 4.9</div>
+              <div style="font-size:13px;color:var(--mut)">Toyota Yaris gris · <span class="plate">ABC-123</span></div>
+            </div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+            <div class="card" style="box-shadow:none;background:#F7F9FD"><div style="font-size:11px;color:var(--mut)">Llega en</div><div style="font-size:20px;font-weight:800;color:var(--navy)">4 min</div></div>
+            <div class="card" style="box-shadow:none;background:#F7F9FD"><div style="font-size:11px;color:var(--mut)">Tarifa</div><div style="font-size:20px;font-weight:800;color:var(--navy)">S/ 14.50</div></div>
+          </div>
+          <button class="btn sec" style="margin-top:14px" onclick="show('track')">Ver seguimiento →</button>
+          <button class="btn ghost" style="margin-top:8px" onclick="resetRide()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-h" style="margin-top:18px">Publicidad — por eso tu viaje no paga comisión de app</div>
+    <div class="ad" style="min-height:92px">
+      <span class="tag">PUBLICIDAD · IA segmentada</span>
+      <h3 id="adPasT">☕ Cafe Altomayo</h3>
+      <p id="adPasP">2x1 en bebidas calientes cerca de tu ruta · Surco</p>
+    </div>
+    <p style="font-size:12px;color:var(--mut);margin-top:10px">TaxiIA es <b>gratis para pasajeros y conductores</b>. No cobramos costos por la aplicación: la plataforma se financia con la publicidad que ves aquí.</p>
+  </main>
+
+  <!-- ---------- CONDUCTOR ---------- -->
+  <main id="v-con" class="hidden">
+    <div class="page-title">Panel del conductor</div>
+    <div class="page-sub">Sin comisión ni membresía. Tu ingreso es completo; la plataforma se financia con la publicidad de abajo.</div>
+
+    <div class="grid kpis" style="margin-bottom:16px">
+      <div class="card kpi"><div class="v">12</div><div class="l">Viajes hoy</div></div>
+      <div class="card kpi"><div class="v amber">S/ 186.50</div><div class="l">Ganancia (100% tuya)</div></div>
+      <div class="card kpi"><div class="v">S/ 0.00</div><div class="l">Comisión descontada</div></div>
+      <div class="card kpi"><div class="v">⭐ 4.8</div><div class="l">Calificación</div></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div class="sec-h" style="margin:0">Estado</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="conState" style="font-weight:800;color:var(--ok)">En línea</span>
+            <div class="toggle on" id="conToggle" onclick="toggleCon()"></div>
+          </div>
+        </div>
+        <!-- Sin viaje: esperando solicitudes -->
+        <div id="conIdle" style="text-align:center;color:var(--mut);padding:26px 0">
+          <div style="font-size:34px;margin-bottom:6px">🟢</div>
+          <div style="font-weight:700">Esperando solicitudes de viaje…</div>
+          <div style="font-size:12px;margin-top:4px">Las solicitudes de los pasajeros apareceran aqui.</div>
+        </div>
+
+        <!-- Solicitud entrante -->
+        <div class="card hidden" id="conRequest" style="box-shadow:none;background:#FFF9E6;border:2px solid var(--amber)">
+          <span class="badge a">● Nueva solicitud de viaje</span>
+          <div style="margin-top:12px;font-weight:800;font-size:15px">María Quispe · ⭐ 5.0</div>
+          <div style="font-size:13px;color:var(--mut);margin:4px 0 10px">Av. Universitaria → Jockey Plaza · 6.8 km · a 4 min de ti</div>
+          <div style="display:flex;gap:10px;margin-bottom:12px">
+            <div style="flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px"><div style="font-size:11px;color:var(--mut)">Tarifa</div><div style="font-weight:800;color:var(--navy)">S/ 14.50</div></div>
+            <div style="flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px"><div style="font-size:11px;color:var(--mut)">Recibes</div><div style="font-weight:800;color:var(--ok)">S/ 14.50</div></div>
+          </div>
+          <button class="btn" onclick="acceptTrip()">Aceptar viaje</button>
+          <button class="btn ghost" style="margin-top:8px" onclick="rejectTrip()">Rechazar</button>
+        </div>
+
+        <!-- Viaje en curso (tras aceptar) -->
+        <div class="card hidden" id="conCurrent" style="box-shadow:none;background:#F7F9FD">
+          <span class="badge t">Viaje en curso</span>
+          <div style="margin-top:12px;font-weight:800;font-size:15px">María Quispe · ⭐ 5.0</div>
+          <div style="font-size:13px;color:var(--mut);margin:4px 0 12px">Av. Universitaria → Jockey Plaza · 6.8 km</div>
+          <div style="display:flex;gap:10px">
+            <div style="flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px"><div style="font-size:11px;color:var(--mut)">Tarifa</div><div style="font-weight:800;color:var(--navy)">S/ 14.50</div></div>
+            <div style="flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px"><div style="font-size:11px;color:var(--mut)">Recibes</div><div style="font-weight:800;color:var(--ok)">S/ 14.50</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h">Publicidad por horas (franja 18:00–20:00)</div>
+        <div class="ad" id="adBanner">
+          <span class="tag">PUBLICIDAD · IA segmentada</span>
+          <h3 id="adT">☕ Café Altomayo</h3>
+          <p id="adP">2x1 en bebidas calientes cerca de tu ruta · Surco</p>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="sec-h">Ingresos por publicidad (te mantiene gratis)</div>
+          <div style="font-size:13px;color:var(--mut)">Esta franja horaria genera a la plataforma <b style="color:var(--navy)">S/ 0.95</b> por cada anuncio mostrado. Por eso no pagas comisión.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ---------- SEGUIMIENTO ---------- -->
+  <main id="v-track" class="hidden">
+    <div class="page-title">Seguimiento en tiempo real</div>
+    <div class="page-sub">Posición del conductor actualizada en vivo.</div>
+    <div class="grid two">
+      <div class="card">
+        <div class="map">
+          <svg viewBox="0 0 600 340" preserveAspectRatio="none">
+            <rect width="600" height="340" fill="#dce6f2"/>
+            <g stroke="#c2cfe0" stroke-width="10">
+              <line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="180" x2="600" y2="180"/>
+              <line x1="0" y1="280" x2="600" y2="280"/><line x1="120" y1="0" x2="120" y2="340"/>
+              <line x1="300" y1="0" x2="300" y2="340"/><line x1="470" y1="0" x2="470" y2="340"/>
+            </g>
+            <path id="route" d="M72 300 L72 180 L300 180 L300 80 L525 80" fill="none" stroke="#9AA6BC" stroke-width="6"/>
+            <path id="routeDone" d="M72 300 L72 180 L300 180 L300 80 L525 80" fill="none" stroke="#F2B705" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <div class="pin" style="left:12%;top:88%">Origen</div>
+          <div class="pin a" style="left:87.5%;top:24%">Destino</div>
+          <!-- Puntos de interes: la publicidad se segmenta por cercania -->
+          <div class="poi" id="poi-altomayo" style="left:23%;top:64%"><div class="mk"><span>☕</span></div><div class="lbl">Café Altomayo</div></div>
+          <div class="poi" id="poi-bembos" style="left:40%;top:44%"><div class="mk"><span>🍔</span></div><div class="lbl">Bembos</div></div>
+          <div class="poi" id="poi-bcp" style="left:69%;top:12%"><div class="mk"><span>🏦</span></div><div class="lbl">BCP</div></div>
+          <div class="car hidden" id="trackCar" style="left:12%;top:88%">🚕</div>
+        </div>
+      </div>
+      <div class="card">
+        <!-- Esperando que el conductor acepte -->
+        <div id="trackWaiting" class="searching" style="padding:40px 10px">
+          <div class="spinner"></div>
+          <div style="font-weight:800;color:var(--navy);font-size:18px">Esperando que un conductor acepte…</div>
+          <div style="font-size:13px;color:var(--mut);margin-top:6px">Ve a <b>Conductor</b> y acepta la solicitud para iniciar el viaje.</div>
+        </div>
+
+        <!-- Viaje aceptado: seguimiento en vivo -->
+        <div id="trackContent" class="hidden">
+        <span class="badge g" id="trackBadge">● En camino</span>
+        <div class="driver-card" style="margin:14px 0">
+          <div class="ph">CM</div>
+          <div><div style="font-weight:800;font-size:16px">Carlos Mendoza · ⭐ 4.9</div>
+          <div style="font-size:13px;color:var(--mut)">Toyota Yaris gris · <span class="plate">ABC-123</span></div></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+          <div class="card" style="box-shadow:none;background:#F7F9FD"><div style="font-size:11px;color:var(--mut)">Tiempo estimado</div><div id="trackEta" style="font-size:22px;font-weight:800;color:var(--navy)">8 min</div></div>
+          <div class="card" style="box-shadow:none;background:#F7F9FD"><div style="font-size:11px;color:var(--mut)">Distancia</div><div id="trackDist" style="font-size:22px;font-weight:800;color:var(--navy)">6.8 km</div></div>
+        </div>
+        <div class="card" style="box-shadow:none;background:#F7F9FD;margin-top:10px">
+          <div style="font-size:11px;color:var(--mut)">Tarifa (sin comisión al conductor)</div>
+          <div style="font-size:22px;font-weight:800;color:var(--navy)">S/ 14.50</div>
+        </div>
+        <div class="ad" style="min-height:84px;margin-top:14px">
+          <span class="tag">PUBLICIDAD · IA segmentada</span>
+          <h3 id="adTrackT">☕ Cafe Altomayo</h3>
+          <p id="adTrackP">2x1 en bebidas calientes cerca de tu ruta · Surco</p>
+        </div>
+        <button class="btn ghost" style="margin-top:14px" onclick="restartTrack()">Reiniciar simulación</button>
+        </div><!-- /trackContent -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ---------- ADMIN / IA ---------- -->
+  <main id="v-admin" class="hidden">
+    <div class="page-title">Panel de administración e IA</div>
+    <div class="page-sub">Métricas del día y estado de los cuatro módulos de inteligencia artificial.</div>
+
+    <div class="grid kpis" style="margin-bottom:16px">
+      <div class="card kpi"><div class="v">1 284</div><div class="l">Viajes hoy</div></div>
+      <div class="card kpi"><div class="v amber">S/ 3 420</div><div class="l">Ingresos publicidad</div></div>
+      <div class="card kpi"><div class="v">342</div><div class="l">Conductores activos</div></div>
+      <div class="card kpi"><div class="v">7</div><div class="l">Fraudes bloqueados</div></div>
+    </div>
+
+    <div class="grid two" style="margin-bottom:16px">
+      <div class="card">
+        <div class="sec-h">Demanda por hora — predicción IA</div>
+        <div class="chart" id="demandChart"></div>
+      </div>
+      <div class="card">
+        <div class="sec-h">Últimos viajes</div>
+        <table>
+          <thead><tr><th>#</th><th>Ruta</th><th>Placa</th><th>Tarifa</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>8841</td><td>Lince → Miraflores</td><td><span class="plate">ABC-123</span></td><td>S/ 12.00</td><td><span class="badge g">Fin</span></td></tr>
+            <tr><td>8842</td><td>SJL → Centro</td><td><span class="plate">XYZ-908</span></td><td>S/ 18.50</td><td><span class="badge a">En curso</span></td></tr>
+            <tr><td>8843</td><td>Surco → La Molina</td><td><span class="plate">QRS-455</span></td><td>S/ 16.00</td><td><span class="badge g">Fin</span></td></tr>
+            <tr><td>8844</td><td>Callao → San Isidro</td><td><span class="plate">JKL-220</span></td><td>S/ 29.00</td><td><span class="badge a">En curso</span></td></tr>
+            <tr><td>8845</td><td>Barranco → Chorrillos</td><td><span class="plate">MNB-771</span></td><td>S/ 9.50</td><td><span class="badge t">Asignado</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-h">Módulos de Inteligencia Artificial</div>
+      <div class="grid mods">
+        <div class="mod"><div class="ic">🧭</div><div><h4>Emparejamiento inteligente</h4><p>Asigna el conductor óptimo por distancia, disponibilidad y calificación.</p><span class="stat">Tiempo medio de asignación: 11 s</span></div></div>
+        <div class="mod"><div class="ic">🎯</div><div><h4>Segmentación publicitaria</h4><p>Elige el anuncio según hora, zona y perfil del viaje.</p><span class="stat">Relevancia promedio: 86%</span></div></div>
+        <div class="mod"><div class="ic">📈</div><div><h4>Predicción de demanda</h4><p>Anticipa las zonas con más solicitudes en la siguiente hora.</p><span class="stat">Precisión del modelo: 91%</span></div></div>
+        <div class="mod"><div class="ic">🛡️</div><div><h4>Detección de fraude</h4><p>Marca viajes y pagos con patrones sospechosos.</p><span class="stat">7 casos bloqueados hoy</span></div></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="foot">TaxiIA · Interfaz · Spring Boot 3 + MySQL 8 · Lenguajes de Programación — UTP</div>
+</div>
+
+<script>
+  const $=id=>document.getElementById(id);
+  const sh=id=>{const e=$(id); if(e)e.classList.remove('hidden');};
+  const hd=id=>{const e=$(id); if(e)e.classList.add('hidden');};
+
+  let role='pas';
+  function setRole(r){role=r;
+    $('rolePas').classList.toggle('on',r==='pas');
+    $('roleCon').classList.toggle('on',r==='con');
+  }
+  function login(){
+    hd('login'); sh('app');
+    show(role==='con'?'con':'pas');
+    buildDemand(); setTrip('idle');
+    window.scrollTo(0,0);
+  }
+  function show(v){
+    ['pas','con','track','admin'].forEach(x=>{
+      document.getElementById('v-'+x).classList.toggle('hidden',x!==v);
+    });
+    document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+    window.scrollTo(0,0);
+  }
+
+  /* ================= Flujo del viaje (estado compartido) =================
+     idle      -> sin viaje
+     requested -> pasajero solicito; al CONDUCTOR le llega la solicitud
+     accepted  -> el conductor acepto; inicia la animacion en SEGUIMIENTO  */
+  let trip='idle', scanTimer=null;
+  function setTrip(s){
+    trip=s;
+    // Panel del conductor
+    $('conIdle').classList.toggle('hidden',    s!=='idle');
+    $('conRequest').classList.toggle('hidden', s!=='requested');
+    $('conCurrent').classList.toggle('hidden', s!=='accepted');
+    $('conDot').classList.toggle('hidden',     s!=='requested');  // aviso en el menu
+    // Seguimiento
+    $('trackWaiting').classList.toggle('hidden', s==='accepted');
+    $('trackContent').classList.toggle('hidden', s!=='accepted');
+    $('trackCar').classList.toggle('hidden',     s!=='accepted');
+  }
+
+  /* El pasajero solicita el viaje -> la solicitud le llega al conductor */
+  function searchRide(){
+    hd('pasForm'); hd('pasFound'); sh('pasSearch');
+    let n=7; const el=$('scanN');
+    clearInterval(scanTimer);
+    scanTimer=setInterval(()=>{ n--; if(n<1)n=7; if(el)el.textContent=n; },500);
+    setTrip('requested');
+  }
+
+  /* El conductor acepta -> pasajero asignado + arranca el seguimiento */
+  function acceptTrip(){
+    clearInterval(scanTimer);
+    hd('pasSearch'); sh('pasFound');
+    setTrip('accepted');
+    startTrack();
+    show('track');   // lleva la vista al seguimiento para ver la animacion
+  }
+
+  /* El conductor rechaza -> vuelve a estado inicial */
+  function rejectTrip(){
+    clearInterval(scanTimer);
+    hd('pasSearch'); sh('pasForm');
+    setTrip('idle');
+  }
+
+  function resetRide(){
+    clearInterval(scanTimer); clearInterval(timer);
+    hd('pasFound'); hd('pasSearch'); sh('pasForm');
+    setTrip('idle');
+  }
+
+  /* Driver */
+  function toggleCon(){
+    const t=document.getElementById('conToggle'), s=document.getElementById('conState');
+    const on=t.classList.toggle('on');
+    s.textContent=on?'En línea':'Desconectado'; s.style.color=on?'var(--ok)':'var(--mut)';
+  }
+  const ads=[
+    ['☕ Café Altomayo','2x1 en bebidas calientes cerca de tu ruta · Surco'],
+    ['🍔 Bembos','Combo clásico a S/ 15.90 · válido hasta las 20:00'],
+    ['📱 Entel','Chip con 20 GB · promoción de la tarde'],
+    ['🏦 BCP','Abre tu cuenta digital en 3 minutos']
+  ];
+  let ai=0;
+  function setAd(idT,idP){const t=document.getElementById(idT),p=document.getElementById(idP);
+    if(t)t.textContent=ads[ai][0]; if(p)p.textContent=ads[ai][1];}
+  setInterval(()=>{ai=(ai+1)%ads.length;
+    setAd('adT','adP');             // banner del conductor
+    setAd('adSearchT','adSearchP'); // mientras busca viaje
+    setAd('adPasT','adPasP');       // pasajero (solicitar viaje)
+    setAd('adTrackT','adTrackP');   // pasajero (seguimiento)
+  },3000);
+
+  /* Demand chart */
+  function buildDemand(){
+    const data=[['6h',30],['8h',72],['10h',48],['12h',65],['14h',55],['16h',60],['18h',95],['20h',80],['22h',45]];
+    const max=100, c=document.getElementById('demandChart'); c.innerHTML='';
+    data.forEach(([h,v])=>{
+      const bar=document.createElement('div');
+      bar.className='bar'+(v>=90?' peak':'');
+      bar.style.height=(v/max*100)+'%';
+      bar.innerHTML='<b>'+v+'</b><span>'+h+'</span>';
+      c.appendChild(bar);
+    });
+  }
+
+  /* Track simulation */
+  let pts=[[12,88],[12,53],[50,53],[50,24],[87.5,24]], ti=0, timer=null;
+  function startTrack(){
+    clearInterval(timer); ti=0;
+    const car=document.getElementById('trackCar');
+    const eta=document.getElementById('trackEta'), dist=document.getElementById('trackDist'), badge=document.getElementById('trackBadge');
+    car.style.left=pts[0][0]+'%'; car.style.top=pts[0][1]+'%';
+    eta.textContent='8 min'; dist.textContent='6.8 km';
+    badge.textContent='● En camino'; badge.className='badge g';
+    timer=setInterval(()=>{
+      ti++;
+      if(ti>=pts.length){clearInterval(timer);
+        badge.textContent='● Viaje finalizado'; badge.className='badge t';
+        eta.textContent='0 min'; dist.textContent='0.0 km'; return;}
+      car.style.left=pts[ti][0]+'%'; car.style.top=pts[ti][1]+'%';
+      eta.textContent=(8-ti*2)+' min';
+      dist.textContent=(6.8-ti*1.7).toFixed(1)+' km';
+    },2000);
+  }
+  function restartTrack(){startTrack();}
+
+  /* Deep-link: ?view=pas|con|track|admin  &action=search|accept  (para capturas/demo) */
+  (function(){
+    const p=new URLSearchParams(location.search), v=p.get('view'), a=p.get('action');
+    if(v){ if(v==='con')setRole('con'); login(); show(v);
+      if(a==='search'){ searchRide(); }
+      else if(a==='accept'){ searchRide(); acceptTrip(); show(v); } }
+  })();
+</script>
+</body>
+</html>

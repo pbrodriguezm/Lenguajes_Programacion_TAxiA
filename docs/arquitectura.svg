@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#1F3864"/>
+    </marker>
+  </defs>
+  <rect width="960" height="620" fill="#F4F6FB"/>
+  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="800" fill="#1F3864">TaxiIA — Arquitectura monolitica en capas</text>
+  <text x="480" y="66" text-anchor="middle" font-size="14" fill="#6A7488">Spring Boot 3 · Java 17 · MySQL 8 · JDBC + JPA (HikariCP) · Seguridad JWT + BCrypt</text>
+
+  <!-- Cliente -->
+  <rect x="330" y="92" width="300" height="56" rx="12" fill="#12223B"/>
+  <text x="480" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Cliente (Navegador / App movil)</text>
+  <text x="480" y="137" text-anchor="middle" font-size="12" fill="#CADCFC">HTTP / REST · JSON</text>
+
+  <!-- Layer boxes -->
+  <!-- Controladores -->
+  <rect x="160" y="190" width="640" height="68" rx="12" fill="#fff" stroke="#1C7293" stroke-width="2"/>
+  <rect x="160" y="190" width="10" height="68" rx="4" fill="#1C7293"/>
+  <text x="185" y="217" font-size="16" font-weight="800" fill="#1F3864">Capa de Controladores (REST)</text>
+  <text x="185" y="240" font-size="12" fill="#6A7488">AuthController · ViajeController · ConductorController · AnuncioController · AdminController</text>
+
+  <!-- Servicios -->
+  <rect x="160" y="278" width="640" height="88" rx="12" fill="#fff" stroke="#1C7293" stroke-width="2"/>
+  <rect x="160" y="278" width="10" height="88" rx="4" fill="#1C7293"/>
+  <text x="185" y="305" font-size="16" font-weight="800" fill="#1F3864">Capa de Servicios (Logica de negocio)</text>
+  <text x="185" y="328" font-size="12" fill="#6A7488">ViajeService · PagoService · AuthService · PublicidadService</text>
+  <!-- IA modules chips -->
+  <g font-size="11" font-weight="700">
+    <rect x="185" y="340" width="130" height="20" rx="10" fill="#FFF3CE"/><text x="250" y="354" text-anchor="middle" fill="#9a7400">IA Emparejamiento</text>
+    <rect x="323" y="340" width="130" height="20" rx="10" fill="#FFF3CE"/><text x="388" y="354" text-anchor="middle" fill="#9a7400">IA Segmentacion</text>
+    <rect x="461" y="340" width="130" height="20" rx="10" fill="#FFF3CE"/><text x="526" y="354" text-anchor="middle" fill="#9a7400">IA Prediccion</text>
+    <rect x="599" y="340" width="110" height="20" rx="10" fill="#FFF3CE"/><text x="654" y="354" text-anchor="middle" fill="#9a7400">IA Fraude</text>
+  </g>
+
+  <!-- Repositorios -->
+  <rect x="160" y="386" width="640" height="68" rx="12" fill="#fff" stroke="#1C7293" stroke-width="2"/>
+  <rect x="160" y="386" width="10" height="68" rx="4" fill="#1C7293"/>
+  <text x="185" y="413" font-size="16" font-weight="800" fill="#1F3864">Capa de Acceso a Datos (Spring Data JPA)</text>
+  <text x="185" y="436" font-size="12" fill="#6A7488">Repositorios · MySQL Connector/J (JDBC) · Pool de conexiones HikariCP</text>
+
+  <!-- MySQL -->
+  <rect x="330" y="494" width="300" height="70" rx="12" fill="#1F3864"/>
+  <text x="480" y="524" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">MySQL 8.0 — base "taxiia"</text>
+  <text x="480" y="546" text-anchor="middle" font-size="12" fill="#CADCFC">InnoDB · utf8mb4 · 10 tablas (3NF)</text>
+
+  <!-- Security sidebar -->
+  <rect x="824" y="190" width="120" height="264" rx="12" fill="#12223B"/>
+  <text x="884" y="216" text-anchor="middle" font-size="13" font-weight="800" fill="#F2B705">Seguridad</text>
+  <text x="884" y="250" text-anchor="middle" font-size="12" fill="#fff">JWT</text>
+  <text x="884" y="270" text-anchor="middle" font-size="10" fill="#CADCFC">tokens por</text>
+  <text x="884" y="283" text-anchor="middle" font-size="10" fill="#CADCFC">peticion</text>
+  <text x="884" y="320" text-anchor="middle" font-size="12" fill="#fff">BCrypt</text>
+  <text x="884" y="340" text-anchor="middle" font-size="10" fill="#CADCFC">hash de</text>
+  <text x="884" y="353" text-anchor="middle" font-size="10" fill="#CADCFC">contrasenas</text>
+  <text x="884" y="390" text-anchor="middle" font-size="12" fill="#fff">Filtros</text>
+  <text x="884" y="410" text-anchor="middle" font-size="10" fill="#CADCFC">Spring</text>
+  <text x="884" y="423" text-anchor="middle" font-size="10" fill="#CADCFC">Security</text>
+
+  <!-- Arrows -->
+  <g stroke="#1F3864" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="480" y1="148" x2="480" y2="186"/>
+    <line x1="480" y1="258" x2="480" y2="274"/>
+    <line x1="480" y1="366" x2="480" y2="382"/>
+    <line x1="480" y1="454" x2="480" y2="490"/>
+  </g>
+</svg>

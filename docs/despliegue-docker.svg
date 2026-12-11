@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1F3864"/></marker>
+  </defs>
+  <rect width="960" height="560" fill="#F4F6FB"/>
+  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="800" fill="#1F3864">TaxiIA — Diagrama de despliegue (Docker)</text>
+  <text x="480" y="66" text-anchor="middle" font-size="13" fill="#6A7488">docker compose up -d · red interna "taxiia" · volumen persistente</text>
+
+  <!-- client -->
+  <rect x="60" y="230" width="150" height="70" rx="12" fill="#12223B"/>
+  <text x="135" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Navegador</text>
+  <text x="135" y="282" text-anchor="middle" font-size="11" fill="#CADCFC">localhost:8080</text>
+
+  <!-- docker host -->
+  <rect x="280" y="100" width="620" height="380" rx="16" fill="#fff" stroke="#1C7293" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="300" y="128" font-size="14" font-weight="800" fill="#1C7293">Docker Host</text>
+
+  <!-- web container -->
+  <rect x="330" y="160" width="250" height="150" rx="12" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.8"/>
+  <text x="455" y="188" text-anchor="middle" font-size="15" font-weight="800" fill="#1F3864">Contenedor: web</text>
+  <text x="455" y="212" text-anchor="middle" font-size="12" fill="#1A2233">Nginx 1.27 (alpine)</text>
+  <text x="455" y="232" text-anchor="middle" font-size="12" fill="#1A2233">sirve index.html + /docs</text>
+  <rect x="360" y="252" width="190" height="40" rx="8" fill="#fff" stroke="#9AA6BC"/>
+  <text x="455" y="277" text-anchor="middle" font-size="12" fill="#6A7488">puerto 80  →  8080</text>
+
+  <!-- db container -->
+  <rect x="610" y="160" width="250" height="230" rx="12" fill="#EAF3F7" stroke="#1C7293" stroke-width="1.8"/>
+  <text x="735" y="188" text-anchor="middle" font-size="15" font-weight="800" fill="#1F3864">Contenedor: db</text>
+  <text x="735" y="212" text-anchor="middle" font-size="12" fill="#1A2233">MySQL 8.0</text>
+  <text x="735" y="232" text-anchor="middle" font-size="12" fill="#1A2233">base "taxiia" · utf8mb4</text>
+  <rect x="640" y="250" width="190" height="40" rx="8" fill="#fff" stroke="#9AA6BC"/>
+  <text x="735" y="275" text-anchor="middle" font-size="12" fill="#6A7488">puerto 3306  →  3306</text>
+  <text x="735" y="316" text-anchor="middle" font-size="11" fill="#6A7488">init: db/schema.sql</text>
+
+  <!-- volume -->
+  <rect x="640" y="340" width="190" height="34" rx="17" fill="#FFF7DD" stroke="#F2B705" stroke-width="1.6"/>
+  <text x="735" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#9a7400">volumen: taxiia_data</text>
+
+  <!-- arrows -->
+  <g stroke="#1F3864" stroke-width="2.5" marker-end="url(#a2)">
+    <line x1="210" y1="265" x2="326" y2="235"/>
+    <line x1="580" y1="235" x2="606" y2="235"/>
+  </g>
+  <text x="300" y="228" font-size="11" fill="#6A7488">HTTP</text>
+  <text x="586" y="222" font-size="11" fill="#6A7488">JDBC</text>
+  <line x1="735" y1="310" x2="735" y2="338" stroke="#F2B705" stroke-width="2.5" marker-end="url(#a2)"/>
+
+  <text x="480" y="520" text-anchor="middle" font-size="12" fill="#6A7488">El backend Spring Boot (descrito en el informe) se agrega como un tercer contenedor "api" conectado a "db".</text>
+</svg>
